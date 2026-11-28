@@ -49,6 +49,7 @@ Data\HunterPetList_2.lua
 Data\HunterPetList_3.lua
 Data\HunterPetList_4.lua
 Core\MultiBotEngine.lua
+Features\MultiBotOrderEmotes.lua
 Core\MultiBotHandler.lua
 Strategies\MultiBotDeathKnight.lua
 Strategies\MultiBotDruid.lua

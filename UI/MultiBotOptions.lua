@@ -229,8 +229,20 @@ local function buildLegacyOptionsContent(panel)
     end
   end)
 
+  -- FlashWOW: your character emotes when you give the bots an order (Features/MultiBotOrderEmotes.lua).
+  local chkOrderEmotes = CreateFrame("CheckButton", "MultiBot_OrderEmotesCheck", scrollChild, "InterfaceOptionsCheckButtonTemplate")
+  chkOrderEmotes:SetPoint("TOPLEFT", chkLootMasterUI, "BOTTOMLEFT", 0, -8)
+  _G[chkOrderEmotes:GetName() .. "Text"]:SetText(optLF("options.orderemotes.enable", "Play an emote when giving orders"))
+  chkOrderEmotes.tooltipText = optLF("options.orderemotes.enable_desc", "Your character plays an emote when you order the bots to follow, stay, attack, flee and so on.")
+  chkOrderEmotes:SetChecked(MultiBot.GetOrderEmotesEnabled == nil or MultiBot.GetOrderEmotesEnabled())
+  chkOrderEmotes:SetScript("OnClick", function(btn)
+    if MultiBot.SetOrderEmotesEnabled then
+      MultiBot.SetOrderEmotesEnabled(btn:GetChecked() and true or false)
+    end
+  end)
+
   local chkMainBarAutoHide = CreateFrame("CheckButton", "MultiBot_MainBarAutoHideCheck", scrollChild, "InterfaceOptionsCheckButtonTemplate")
-  chkMainBarAutoHide:SetPoint("TOPLEFT", chkLootMasterUI, "BOTTOMLEFT", 0, -8)
+  chkMainBarAutoHide:SetPoint("TOPLEFT", chkOrderEmotes, "BOTTOMLEFT", 0, -8)
   _G[chkMainBarAutoHide:GetName() .. "Text"]:SetText(optL("options.layout.mainbar_autohide"))
   chkMainBarAutoHide.tooltipText = optL("options.layout.mainbar_autohide_desc")
   chkMainBarAutoHide:SetChecked(mainBarAutoHideEnabled and true or false)
